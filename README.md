@@ -1,8 +1,28 @@
 # SLOWTRACE X
 
+[Live demo](https://slowtrace-x.vercel.app/) · [Run locally](#run-locally) · [Source map](#source-map) · [Processing methodology](docs/methodology.md)
+
+**Stack:** React, TypeScript, Vite, Python and FastAPI.
+
 SLOWTRACE X is a public observation desk and survey workbench for the NASA Space Apps challenge **Planet X and SPHEREx**. Enter ICRS coordinates as decimal degrees or sexagesimal values, choose a field size and detector, and compare aligned NASA observations. Five recorded examples open immediately with their source URLs, exposure dates, capture times, and checksums. **Search live archive** queries the supported DR1 and QR3 collections and labels any fallback metadata.
 
 Choose **Auto · compare epochs** to prioritize a detector with observations across a long time span. Every query reports other detectors it located and distinguishes incomplete metadata from a completed search with no exposures. The GitHub checkout includes the expanded NASA FITS metadata sample. If you downloaded the public source ZIP, place the separately downloadable [archive sample](https://slowtrace-x.vercel.app/archive-sample.json.gz) at `science/data/archive-sample.json.gz` to enable the expanded offline lookup.
+
+## Try a recorded observation
+
+1. Open the [guided WISE 0855 comparison](https://slowtrace-x.vercel.app/#mission-guide).
+2. Switch between the two observation dates, keeping the display stretch the same. Check the wavelength and detector listed beside each date.
+3. Open **Original FITS** for either date to see the source image in the NASA archive.
+
+## Source map
+
+| What to inspect | Where to start |
+| --- | --- |
+| React application and observation viewer | [`src/App.tsx`](src/App.tsx) and [`src/SkyCanvas.tsx`](src/SkyCanvas.tsx) |
+| FastAPI endpoints | [`api/index.py`](api/index.py) |
+| NASA archive retrieval and image analysis | [`science/archive.py`](science/archive.py) and [`science/analysis.py`](science/analysis.py) |
+| Automated archive survey | [`science/bulk_survey.py`](science/bulk_survey.py) and [survey guide](docs/bulk-survey.md) |
+| Tests and documented validation | [Python tests](tests/), [frontend tests](src/lib.test.ts) and [validation records](#verification-and-scientific-scope) |
 
 ## Run locally
 
@@ -50,6 +70,7 @@ The worker saves field claims, attempts, original observation identifiers, proce
 ## Verification and scientific scope
 
 ```sh
+npm test
 python -m pip install pytest
 python -m pytest tests -q
 python scripts/validate_live.py
